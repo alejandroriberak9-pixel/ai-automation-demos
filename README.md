@@ -2,6 +2,15 @@
 
 Two independent, local-first portfolio demos by a freelance automation and AI developer. Both are personal demos with fictional sample data; neither is client work.
 
+## Live demos
+
+Both apps are live on Render's Free plan, running in deterministic mock mode with fictional sample data. These are personal portfolio demos, not client work.
+
+- [Leadflow — AI lead qualifier](https://ai-lead-qualifier-demo.onrender.com)
+- [Pageclerk — support chat](https://pageclerk-demo.onrender.com)
+
+Free instances may sleep when idle, so the first load after a pause can take about 30–50 seconds.
+
 ## Quick start
 
 Requirements: Python 3.10+ and pip. No paid accounts are needed. Without an API key, both apps use deterministic local mock behavior.
