@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Pageclerk is a personal portfolio demo for an FAQ-grounded support chat and clean human hand-off.">
+  <title>Pageclerk — answers that know when to ask</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="demo-note"><span class="demo-dot"></span> A personal portfolio demo by an independent automation &amp; AI developer <span class="note-sep">·</span> Fictional example, no client work</div>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Pageclerk home"><span class="logo-mark"><span></span><span></span><span></span></span>pageclerk<span class="wordmark-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#knowledge">Knowledge base</a><a href="#handoff">Human hand-off</a></nav>
+    <button class="header-cta" type="button" data-open-chat>Ask a question <span>↗</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark">✳</span> SUPPORT THAT KNOWS ITS LIMITS</div>
+        <h1>Answers that<br>know when to <em>ask.</em></h1>
+        <p class="hero-lead">A friendly support chat for the simple stuff. A thoughtful hand-off for everything else.</p>
+        <div class="hero-cta-row"><button class="button-dark" type="button" data-open-chat>Talk to Pageclerk <span>↗</span></button><a class="text-link" href="#how">See the experience <span>↓</span></a></div>
+        <div class="hero-footnote"><span class="sparkle">✳</span><span>Grounded in an editable FAQ <b>·</b> Runs locally in mock mode</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration showing a support answer and human hand-off">
+        <div class="visual-grid"></div><div class="decor-circle circle-a"></div><div class="decor-circle circle-b"></div>
+        <div class="visual-label label-top"><span class="label-dot"></span> A BETTER FIRST HELLO</div>
+        <article class="answer-card">
+          <div class="answer-head"><span class="clerk-avatar"><span class="avatar-eyes">••</span><span class="avatar-smile">⌣</span></span><div><strong>Pageclerk</strong><small>Support assistant <i>·</i> here to help</small></div><span class="answer-menu">···</span></div>
+          <div class="customer-bubble">Can I try the demo locally?</div>
+          <div class="reply-bubble"><span class="reply-spark">✳</span><p>Yes! Start Pageclerk on your machine and open the chat in your browser. No API key needed.</p><span class="reply-citation">FROM THE HELP CENTER</span></div>
+          <div class="answer-bottom"><span class="answer-confidence"><i></i> Confident answer</span><span>Just now</span></div>
+        </article>
+        <div class="handoff-card"><span class="handoff-icon">↗</span><span><strong>Not sure?</strong><small>A human can take it from here.</small></span><span class="handoff-arrow">→</span></div>
+        <div class="visual-orbit"></div><span class="float-star star-a">✳</span><span class="float-star star-b">✳</span>
+      </div>
+    </section>
+    <section class="proof-row"><div class="proof-lead">A small demo with a clear point of view.</div><div><strong>5</strong><span>editable sample FAQs</span></div><div><strong>0</strong><span>external accounts needed</span></div><div><strong>1 click</strong><span>to reach a person</span></div></section>
+    <section class="how-section" id="how">
+      <div class="section-intro"><div class="eyebrow"><span class="eyebrow-mark">01</span> A QUIETER KIND OF SUPPORT</div><h2>Helpful first.<br><em>Honest always.</em></h2><p>Good support is not just about having an answer. It is also about knowing when one is missing.</p></div>
+      <div class="feature-stack">
+        <article class="feature-card"><span class="feature-number">01 / GROUND</span><div class="feature-icon icon-sun">✳</div><h3>Answers from your own help center</h3><p>Pageclerk reads a compact, editable JSON FAQ. Add a question, update an answer, and it is ready for the next chat.</p><a href="#knowledge">Peek at the knowledge base <span>↗</span></a></article>
+        <article class="feature-card feature-dark"><span class="feature-number">02 / KNOW</span><div class="feature-icon icon-spark">◎</div><h3>Confidence before cleverness</h3><p>When the FAQ is not a good match, the assistant says so. No confident-sounding guess to clean up later.</p><a href="#handoff">See the human hand-off <span>↗</span></a></article>
+        <article class="feature-card feature-peach"><span class="feature-number">03 / CONNECT</span><div class="feature-icon icon-mail">↗</div><h3>A simple way to reach a person</h3><p>Low-confidence questions get logged locally, with an email link ready so the conversation can continue with a human.</p><a href="#handoff">A clean next step <span>↗</span></a></article>
+      </div>
+    </section>
+    <section class="knowledge-section" id="knowledge">
+      <div class="knowledge-copy"><div class="eyebrow"><span class="eyebrow-mark">02</span> SMALL ON PURPOSE</div><h2>Good answers start<br>with <em>good source material.</em></h2><p>The local help center is plain JSON. It is easy to review, change, and keep honest as the product changes.</p><div class="kb-caption"><span class="kb-file-icon">{ }</span><span><b>knowledge_base.json</b><small>5 sample answers · yours to edit</small></span><span class="kb-open">LOCAL FILE ↗</span></div></div>
+      <div class="faq-preview"><div class="editor-top"><span class="editor-dots"><i></i><i></i><i></i></span><span>PAGECLERK HELP CENTER</span><span class="editor-live"><i></i> 5 ENTRIES</span></div><div class="faq-lines"><div class="faq-line"><span class="line-index">01</span><span class="line-question">What does Pageclerk do?</span><span class="line-arrow">↳</span></div><div class="faq-answer">A sample support experience that answers common questions from a small help center.</div><div class="faq-line"><span class="line-index">02</span><span class="line-question">Does it connect to a help desk?</span><span class="line-arrow">↳</span></div><div class="faq-answer">This demo keeps hand-offs local and offers an email link. No external help desk is connected.</div><div class="faq-cursor"><span></span> Add a question that matters to your team</div></div></div>
+    </section>
+    <section class="handoff-section" id="handoff">
+      <div class="handoff-copy"><div class="eyebrow"><span class="eyebrow-mark">03</span> WHEN A HUMAN HELPS MORE</div><h2>Make the hand-off<br>feel like <em>part of the answer.</em></h2><p>When confidence is low, Pageclerk gives the visitor a clear route to email support. It records the unanswered question locally so the FAQ can get better over time.</p><button class="button-light" type="button" data-open-chat>Try a question <span>↗</span></button></div>
+      <div class="handoff-preview"><div class="mini-window-top"><span>PAGECLERK SUPPORT</span><span class="online-state"><i></i> READY TO HELP</span></div><div class="mini-message user-mini">Can you connect my account to AcmeHR?</div><div class="mini-message answer-mini"><span class="mini-spark">✳</span><span>I can’t confirm that from this help center. I’ve logged the question so a person can help.</span></div><div class="email-route"><span class="email-icon">↗</span><span><b>Continue with a person</b><small>Open your email app to send your question.</small></span><span class="email-arrow">→</span></div><div class="privacy-note"><span>⌑</span> The unanswered question is logged in local SQLite.</div></div>
+    </section>
+    <section class="last-call"><span class="last-icon">✳</span><div><span class="eyebrow">YOUR FAQ, YOUR VOICE</span><h2>Go ahead. <em>Ask it something.</em></h2><p>Try one of the sample questions or throw it a curveball.</p></div><button type="button" class="button-dark" data-open-chat>Open the chat <span>↗</span></button></section>
+  </main>
+  <footer><a class="wordmark" href="/"><span class="logo-mark"><span></span><span></span><span></span></span>pageclerk<span class="wordmark-dot">.</span></a><span>A small, fictional support demo. Personal portfolio project; no client work.</span><span class="footer-right">FAQ-grounded <i>·</i> Local-first <i>·</i> Human-friendly</span></footer>
+
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel"><span class="launcher-icon">✳</span><span class="launcher-label">Talk to us</span><span class="launcher-close">×</span></button>
+  <section class="chat-panel" id="chat-panel" aria-label="Pageclerk support chat" aria-hidden="true">
+    <header class="chat-header"><span class="clerk-avatar chat-avatar"><span class="avatar-eyes">••</span><span class="avatar-smile">⌣</span></span><div class="chat-brand"><strong>Pageclerk</strong><span><i></i> Demo assistant</span></div><span class="chat-header-note" id="chat-mode">FAQ support</span><button id="close-chat" type="button" aria-label="Close chat">×</button></header>
+    <div class="chat-greeting"><span class="greeting-time">PAGECLERK SUPPORT · JUST NOW</span><h3>Hi there. What can I help you find?</h3><p>I’ll check our little help center. If I’m not sure, I’ll help you reach a person.</p><div class="suggestions"><button type="button">What does Pageclerk do?</button><button type="button">Can I try the demo locally?</button><button type="button">How is chat data handled?</button></div></div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form"><label class="visually-hidden" for="chat-input">Your question</label><textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask a question…" required></textarea><button type="submit" aria-label="Send message">↑</button></form>
+    <div class="chat-footnote"><span class="chat-lock">⌑</span> Mock mode · unanswered questions saved locally</div>
+  </section>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-lead-qualifier-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn lead_qualifier.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+  - type: web
+    name: pageclerk-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn pageclerk.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health

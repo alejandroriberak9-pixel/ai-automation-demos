@@ -1,0 +1,99 @@
+{
+  "name": "AI Lead Qualifier & CRM Sync (Personal Demo)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-qualifier",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "7d4b1312-2022-4d02-9f3e-2e84b2840001",
+      "name": "Lead intake webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "a2c013dd-0020-49b8-b954-a02eb62cb762"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Retry-Managed-By",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.body || $json) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "7d4b1312-2022-4d02-9f3e-2e84b2840002",
+      "name": "Qualify and upsert SQLite CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/alerts",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({workflow: 'AI Lead Qualifier & CRM Sync', payload: $('Lead intake webhook').first().json.body || $('Lead intake webhook').first().json, error: $json.error?.message || $json.message || 'CRM helper failed after n8n retries'}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "7d4b1312-2022-4d02-9f3e-2e84b2840003",
+      "name": "Record failure alert with payload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [770, 470]
+    }
+  ],
+  "connections": {
+    "Lead intake webhook": {
+      "main": [[{"node": "Qualify and upsert SQLite CRM", "type": "main", "index": 0}]]
+    },
+    "Qualify and upsert SQLite CRM": {
+      "main": [
+        [],
+        [{"node": "Record failure alert with payload", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "baf9c329-5cbd-4d24-a189-194308b9d6dc",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
+

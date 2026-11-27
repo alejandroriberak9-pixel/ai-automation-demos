@@ -1,0 +1,35 @@
+{
+  "faqs": [
+    {
+      "id": "overview",
+      "question": "What does Pageclerk do?",
+      "answer": "Pageclerk is a sample support experience that answers common questions from a small help center and hands less certain questions to a person.",
+      "keywords": ["about", "overview", "help", "support", "product"]
+    },
+    {
+      "id": "integrations",
+      "question": "Does Pageclerk connect to a help desk or CRM?",
+      "answer": "This portfolio demo does not connect to an external help desk or CRM. It keeps unanswered questions in a local SQLite file and offers an email hand-off.",
+      "keywords": ["integration", "integrate", "helpdesk", "help desk", "crm", "connect", "salesforce", "hubspot"]
+    },
+    {
+      "id": "data",
+      "question": "How does Pageclerk handle chat data?",
+      "answer": "Answered questions are not stored. Questions that need a human hand-off are logged locally in SQLite. Add an OpenAI-compatible key only if you want provider-backed answers; without one, the chat uses its local FAQ matcher.",
+      "keywords": ["privacy", "data", "store", "save", "retention", "security"]
+    },
+    {
+      "id": "pricing",
+      "question": "What is the pricing?",
+      "answer": "There is no pricing configured for this fictional portfolio demo. Use the email hand-off and a person can discuss your requirements.",
+      "keywords": ["price", "pricing", "cost", "plan", "subscription"]
+    },
+    {
+      "id": "availability",
+      "question": "Can I try the demo locally?",
+      "answer": "Yes. Start the Pageclerk app locally, open it in your browser, and use the chat button in the lower-right corner. It works in mock mode without API credentials.",
+      "keywords": ["local", "demo", "try", "setup", "run", "install"]
+    }
+  ]
+}
+

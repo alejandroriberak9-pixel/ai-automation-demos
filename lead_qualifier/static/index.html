@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="A local-first portfolio demo that scores inbound leads and syncs them to a deduplicated SQLite CRM.">
+  <title>Leadflow — AI lead qualifier</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="demo-ribbon"><span class="ribbon-dot"></span> Independent portfolio demo · fictional sample data only</div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Leadflow home"><span class="brand-mark">L</span><span>leadflow<span class="brand-period">.</span></span></a>
+    <div class="topbar-right"><span id="mode-badge" class="mode-badge"><i></i> Checking mode</span><a class="top-link" href="#pipeline">How it works <span>↘</span></a><a class="top-button" href="#capture">Try the demo <span>↗</span></a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> AUTOMATION, FROM FIRST TOUCH TO CRM</div>
+        <h1>Good leads.<br><span>Right on time.</span></h1>
+        <p class="hero-subtitle">A little AI in the right place means less sorting, faster follow-up, and a CRM that stays tidy.</p>
+        <div class="hero-actions"><a class="primary-button" href="#capture">Send a test lead <span>↗</span></a><a class="quiet-link" href="#pipeline"><span class="play-mark">↓</span> See the flow</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>A</span><span>AI</span><span>DB</span></div><span>Form → score → SQLite<br><strong>All running on your machine</strong></span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a lead flowing into a CRM">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="flow-label label-in"><span>01</span> INBOUND</div><div class="flow-label label-out"><span>03</span> SYNCED</div>
+        <div class="flow-path"><span class="path-dot"></span><span class="path-dot second"></span><span class="path-dot third"></span></div>
+        <div class="lead-card">
+          <div class="lead-card-top"><span class="lead-icon">JM</span><span class="lead-origin">SAMPLE LEAD <i>• illustration</i></span><span class="more">···</span></div>
+          <div class="lead-name">Jordan Miller</div><div class="lead-role">Ops lead · Northstar Studio</div>
+          <div class="lead-message">“Looking to automate our intake and CRM. Could we see a demo this week?”</div>
+          <div class="lead-divider"></div>
+          <div class="lead-score-row"><div><span class="score-caption">ILLUSTRATIVE SCORE</span><div class="score-number">86<span>/100</span></div></div><span class="hot-pill"><i></i> HOT LEAD</span></div>
+          <div class="score-track"><span></span></div><div class="score-reason">Strong intent <span>·</span> Near-term timing</div>
+        </div>
+        <div class="sync-card"><span class="sync-icon">✓</span><div><strong>CRM updated</strong><small>Duplicate check passed</small></div><span class="sync-arrow">↗</span></div>
+        <div class="spark spark-one">✳</div><div class="spark spark-two">✳</div>
+      </div>
+    </section>
+    <section class="metrics" aria-label="Demo capabilities"><div><strong>0–100</strong><span>lead score</span></div><div><strong>3×</strong><span>CRM write retries</span></div><div><strong>1 row</strong><span>per unique contact</span></div><div class="metric-mode"><span class="metric-pulse"></span><span>Local-first by design</span></div></section>
+    <section class="workbench" id="capture">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> LIVE PLAYGROUND</div><h2>Drop in a lead.<br><span>See what happens.</span></h2></div><p>Submit a sample or add your own test details. The scorer runs locally in mock mode when no API key is configured.</p></div>
+      <div class="workbench-grid">
+        <form class="capture-card" id="lead-form">
+          <div class="card-heading"><div><span class="step-number">01</span><span class="card-title">Lead details</span></div><button class="sample-button" type="button" id="fill-sample">↗ Load sample</button></div>
+          <div class="field-row"><label>Full name<input name="name" placeholder="e.g. Jordan Miller" maxlength="120"></label><label>Work email<input name="email" type="text" inputmode="email" placeholder="you@company.com"></label></div>
+          <div class="field-row"><label>Phone <span class="optional">OPTIONAL</span><input name="phone" type="tel" placeholder="+1 555 010 2040"></label><label>Source<select name="source"><option value="website">Website form</option><option value="linkedin">LinkedIn</option><option value="referral">Referral</option><option value="event">Event</option></select></label></div>
+          <label>What are they looking for?<textarea name="message" rows="4" maxlength="5000" placeholder="A sentence or two about their need, timing, or budget..."></textarea></label>
+          <div class="form-footer"><span><span class="lock-icon">⌑</span> Saved in a local SQLite database</span><button class="submit-button" type="submit">Qualify this lead <span>↗</span></button></div>
+          <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
+        </form>
+        <aside class="crm-card">
+          <div class="crm-heading"><div><span class="step-number">02</span><span class="card-title">Your local CRM</span></div><button class="refresh-button" type="button" id="refresh-crm" aria-label="Refresh CRM">↻</button></div>
+          <div class="crm-summary"><div><strong id="total-count">—</strong><span>LEADS</span></div><div class="summary-rule"></div><div><strong id="hot-count">—</strong><span>HOT</span></div><div><strong id="warm-count">—</strong><span>WARM</span></div><div><strong id="cold-count">—</strong><span>COLD</span></div></div>
+          <div class="table-head"><span>CONTACT</span><span>AI SCORE</span></div>
+          <div id="lead-list" class="lead-list"><div class="empty-state"><span class="empty-icon">↘</span><strong>Ready for the first lead</strong><span>Submit the form and your CRM updates here.</span></div></div>
+          <div class="review-strip"><div class="review-symbol">↗</div><div><strong><span id="review-count">0</span> in review queue</strong><span>Incomplete or invalid leads wait here for a human.</span></div><button id="show-review" type="button" aria-label="Show review queue">→</button></div>
+        </aside>
+      </div>
+    </section>
+    <section class="pipeline" id="pipeline">
+      <div class="pipeline-intro"><div class="eyebrow"><span class="eyebrow-line"></span> UNDER THE HOOD</div><h2>A small workflow,<br><span>with the edges covered.</span></h2><p>One working path from an inbound form to a clean local record—with retries, review, and an error trail built in.</p></div>
+      <div class="pipeline-steps"><article><span class="pipe-index">01</span><span class="pipe-icon">⌕</span><h3>Capture</h3><p>Accept a lead from this form or the n8n webhook. Normalize email and phone before matching.</p><span class="pipe-tag">WEBHOOK + FORM</span></article><article><span class="pipe-index">02</span><span class="pipe-icon">✳</span><h3>Qualify</h3><p>Score intent from 0–100 with a short reason. The local mock works without a provider key.</p><span class="pipe-tag">AI + MOCK MODE</span></article><article><span class="pipe-index">03</span><span class="pipe-icon">↗</span><h3>Keep it clean</h3><p>Upsert inside an atomic transaction. Retry a failed write three times; alert with the payload if it still fails.</p><span class="pipe-tag">SQLITE + RETRIES</span></article></div>
+    </section>
+    <section class="closing"><div class="closing-mark">↗</div><div><div class="eyebrow">MADE TO BE INSPECTED</div><h2>Simple enough to trust.<br><span>Useful enough to ship.</span></h2></div><a href="#capture" class="closing-link">Run it again <span>↑</span></a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="/"><span class="brand-mark">L</span><span>leadflow<span class="brand-period">.</span></span></a><span>An independent portfolio demo by an automation &amp; AI developer.</span><span>Local data only · No client work</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+
